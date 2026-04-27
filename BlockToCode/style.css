@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@600;700;800;900&display=swap');
+
+/* Reset all box sizing and remove default margins/padding */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#0f0f1a;          /* Main background color */
+  --panel:#16162a;        /* Panel background */
+  --panel2:#1e1e38;       /* Secondary panel background */
+  --border:#2e2e55;       /* Border color */
+  --text:#e8e8ff;         /* Primary text color */
+  --muted:#7070a0;        /* Muted text color */
+  --accent:#7c6aff;       /* Accent color */
+  --motion:#4d7fff;       /* Motion blocks color */
+  --looks:#bf5fff;        /* Looks blocks color  */
+  --control:#ff9d1a;      /* Control blocks color */
+  --events:#ff5c8a;       /* Events blocks color */
+  --operators:#1fbf85;    /* Operators blocks color */
+  --variables:#e8a020;    /* Variables blocks color */
+  --sensing:#5fcfff;      /* Sensing blocks color */
+}
+
+/* base styling*/
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none;}
+
+/* Header bar styling */
+header{height:48px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:14px;flex-shrink:0;z-index:100;}
+
+/* Logo text styling */
+.logo{font-size:20px;font-weight:900;letter-spacing:-.5px;color:var(--accent);}
+.logo span{color:var(--text);}
+
+/* Subtitle text */
+.subtitle{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+
+/* Flexible spacer for pushing elements to the right */
+.homespacer{flex:1;}
+
+/* Badge/pill component styling */
+.badge{background:var(--accent);color:white;font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;font-family:'Space Mono',monospace;letter-spacing:1px;}
+
+/* Running indicator - hidden by default */
+.running-indicator{display:none;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:10px;color:var(--operators);}
+.running-indicator.active{display:flex;}
+
+/* pulsing dot, provides interesting to showcase it is running */
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--operators);animation:pulse .8s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+/* The mainbody/container */
+.main{display:flex;flex:1;overflow:hidden;min-height:0;}
+
+/* for the left sidebar that is the pallete which contins the coding blocks */
+.palette-wrap{
+    width:222px;min-width:140px;max-width:420px;flex-shrink:0;
+    display:flex;flex-direction:column;
+    border-right:1px solid var(--border);
+    background:var(--panel);
+    position:relative;
+}
+
+/* Allows the palette to change its size */
+.palette-resize-handle{
+    position:absolute;right:-4px;top:0;bottom:0;width:8px;
+    cursor:ew-resize;z-index:200;
+    display:flex;align-items:center;justify-content:center;
+}
+.palette-resize-handle::after{
+    content:'';width:3px;height:32px;
+    background:var(--border);border-radius:2px;
+    transition:background .1s;
+}
+.palette-resize-handle:hover::after,
+.palette-resize-handle.dragging::after{background:var(--accent);}
+
+/* the different catergories of blocks tab */
+.category-tabs{
+    display:flex;flex-direction:row;flex-wrap:wrap;
+    background:#0c0c1a;
+    border-bottom:1px solid var(--border);
+    flex-shrink:0;padding:3px 3px 0;gap:1px;
+}
+
+/* tab button for each individual category */
+.category-tab{
+    border:none;background:none;cursor:pointer;
+    padding:5px 8px;border-radius:5px 5px 0 0;
+    font-size:10px;font-weight:800;line-height:1;
+    font-family:'Space Mono',monospace;letter-spacing:.2px;
+    color:var(--muted);white-space:nowrap;
+    transition:background .1s,color .1s;position:relative;
+    flex-shrink:0;
+}
+.category-tab:hover{background:var(--panel2);color:var(--text);}
+.category-tab.active{background:var(--panel);color:var(--text);}
+
+/* for the active tab */
+.category-tab.active::after{
+    content:'';position:absolute;
+    bottom:-1px;left:0;right:0;height:2px;
+    background:var(--tab-color,var(--accent));
+    border-radius:2px 2px 0 0;
+}
+
+/* helps separate the categories to not all appear at once  */
+.category-section{display:none;padding-bottom:4px;}
+.category-section.active{display:block;}
+
+
+.category-section-title{
+    padding:7px 10px 3px;font-size:9px;font-weight:800;
+    letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted);font-family:'Space Mono',monospace;
+}
+
+/* styling for the draggable code block */
+.block{position:relative;margin:3px 7px;padding:7px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:grab;transition:transform .1s,filter .1s;display:flex;align-items:center;gap:5px;min-height:33px;flex-wrap:wrap;}
+
+/* bottom block nub connector */
+.block::before{content:'';position:absolute;bottom:-5px;left:14px;width:16px;height:5px;background:inherit;border-radius:0 0 3px 3px;filter:brightness(.8);z-index:1;}
+
+/* top block nub connector */
+.block::after{content:'';position:absolute;top:-5px;left:14px;width:16px;height:5px;background:inherit;border-radius:3px 3px 0 0;filter:brightness(.8);z-index:1;}
+
+/* for the event handlers as they have no top connector */
+.block.hat::after{display:none;}
+
+/* for handlers that dont have a bottom connector*/
+.block.cap::before{display:none;}
+
+/* Hovering effect for pallete  */
+.palette .block:hover{transform:translateX(3px);filter:brightness(1.15);}
+
+/* Active grabbing cursor while dragging */
+.block:active{cursor:grabbing;}
+
+/* Icon inside block */
+.block .icon{font-size:13px;flex-shrink:0;}
+
+/* Input fields inside blocks */
+.block input[type="number"],.block input[type="text"]{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);border-radius:4px;color:white;font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;padding:2px 6px;min-width:32px;width:70px;flex:0 0 auto;text-align:center;outline:none;}
+
+/* Select dropdowns inside blocks */
+.block select{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);border-radius:4px;color:white;font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;padding:2px 3px;outline:none;flex:1;min-width:48px;}
+
+/* Block category color themes */
+.block.motion   {background:var(--motion);}
+.block.looks    {background:var(--looks);}
+.block.control  {background:var(--control);}
+.block.events   {background:var(--events);}
+.block.operators{background:var(--operators);}
+.block.variables{background:var(--variables);}
+.block.sensing  {background:var(--sensing);color:#0a0a1a;}
+
+/* Currently executing block highlight */
+.block.executing{outline:3px solid white;outline-offset:1px;filter:brightness(1.35);z-index:10;position:relative;}
+
+/* Workspace area main coding environment */
+.workspace{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#1a1a35 0%,#0f0f1a 70%);min-width:0;}
+
+/* Workspace grid pattern overlay */
+.workspace-canvas{position:absolute;inset:0;background-image:radial-gradient(circle,var(--border) 1px,transparent 1px);background-size:28px 28px;}
+
+/* Block stack container */
+.block-stack{position:absolute;display:flex;flex-direction:column;cursor:grab;}
+.block-stack:active{cursor:grabbing;}
+
+/* Stack block spacing, removes margin between connected blocks */
+.block-stack .block{margin:0;border-radius:0;}
+.block-stack .block:first-child{border-top-left-radius:6px;border-top-right-radius:6px;}
+.block-stack .block:last-child{border-bottom-left-radius:6px;border-bottom-right-radius:6px;}
+.block-stack .block:only-child{border-radius:6px;}
+
+/* Adds VISUAL feedback through a dragging effect */
+.drag-ghost{position:fixed;z-index:9999;opacity:.93;transform:scale(1.04) rotate(.5deg);box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 0 2px rgba(255,255,255,.12);pointer-events:none;display:flex;flex-direction:column;}
+.drag-ghost .block{border-radius:0!important;margin:0;}
+.drag-ghost .block:first-child{border-top-left-radius:6px!important;border-top-right-radius:6px!important;}
+.drag-ghost .block:last-child{border-bottom-left-radius:6px!important;border-bottom-right-radius:6px!important;}
+.drag-ghost .block:only-child{border-radius:6px!important;}
+
+/* indicator for block snapping connection */
+.snap-line{position:absolute;height:3px;background:white;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .07s;z-index:500;box-shadow:0 0 12px 3px rgba(255,255,255,.55);}
+.snap-line.visible{opacity:1;}
+
+/* The Delete zone. It appears when dragging blocks */
+.delete-zone{position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(200,40,40,.88);border:2px dashed rgba(255,100,100,.7);border-radius:12px;padding:8px 26px;font-size:12px;font-weight:800;color:white;font-family:'Space Mono',monospace;letter-spacing:1px;pointer-events:none;opacity:0;transition:opacity .18s,transform .18s,background .12s;z-index:10000;white-space:nowrap;}
+.delete-zone.visible{opacity:1;transform:translateX(-50%) translateY(0);}
+.delete-zone.hot{background:rgba(255,20,20,.97);box-shadow:0 0 24px rgba(255,40,40,.6);transform:translateX(-50%) translateY(0) scale(1.06);}
+
+/* Context menu when you right click */
+.context-menu{position:fixed;background:#1e1e38;border:1px solid var(--border);border-radius:8px;padding:4px;z-index:20000;min-width:175px;box-shadow:0 10px 36px rgba(0,0,0,.55);display:none;animation:popIn .1s ease;}
+@keyframes popIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+.context-menu.visible{display:block;}
+
+/* Context menu item */
+.context-item{padding:7px 12px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .08s;white-space:nowrap;color:var(--text);}
+.context-item:hover{background:var(--panel2);}
+.context-item.danger{color:#ff7070;}
+.context-item.danger:hover{background:rgba(255,60,60,.14);}
+
+/* Separator line in context menu */
+.context-separate{height:1px;background:var(--border);margin:3px 4px;}
+
+/* when hovering over a block with an error, shows the code toolTip */
+.code-tooltip{position:fixed;z-index:30000;background:#0a0a18;border:1px solid var(--accent);border-radius:8px;padding:10px 13px;font-family:'Space Mono',monospace;font-size:11px;color:#c8c8ff;pointer-events:none;opacity:0;transition:opacity .12s;max-width:300px;box-shadow:0 8px 32px rgba(0,0,0,.7);line-height:1.7;}
+.code-tooltip.visible{opacity:1;}
+.tooltip-label{font-size:9px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+.tooltip-code{color:#7effb2;white-space:pre;}
+
+/* Stage panel. Its the right sidebar for preview */
+.stage-panel{width:320px;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;min-height:0;overflow:hidden;position:relative;}
+
+/* Stage toolbar with run/stop buttons */
+.stage-toolbar{padding:7px 10px;display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--border);flex-shrink:0;}
+
+/* Run button styling */
+.run-button{width:32px;height:32px;border-radius:50%;border:none;background:#2db553;color:white;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s,filter .1s;flex-shrink:0;}
+.run-button:hover{filter:brightness(1.2);transform:scale(1.08);}
+.run-button.running{background:#1a8a3a;animation:runPulse 1s infinite;}
+@keyframes runPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+
+/* Stop button styling */
+.stop-button{width:32px;height:32px;border-radius:50%;border:none;background:#e03030;color:white;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s,filter .1s;flex-shrink:0;}
+.stop-button:hover{filter:brightness(1.2);transform:scale(1.08);}
+.run-button.running{background:#1a8a3a;animation:runPulse 1s infinite;}
+@keyframes runPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}
+
+/* Where sprites are displayed */
+#stage{width:100%;aspect-ratio:4/3;background:#1a1a2e;display:block;border-bottom:1px solid var(--border);flex-shrink:0;}
+
+
+.sprite-section{flex-shrink:0;padding:5px 9px;border-bottom:1px solid var(--border);}
+
+/* Section title with uppercase styling */
+.section-title{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-family:'Space Mono',monospace;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;}
+
+/* Sprite list container */
+.sprite-list{display:flex;gap:4px;flex-wrap:wrap;}
+
+/* Individual sprite card */
+.sprite-card{background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:4px 6px;display:flex;align-items:center;gap:5px;cursor:pointer;transition:border-color .1s;}
+.sprite-card.active{border-color:var(--accent);background:#26264a;}
+.sprite-card:hover{border-color:var(--muted);}
+
+/* Sprite icon */
+.sprite-thumb{width:24px;height:24px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+
+/* Text name for the sprite */
+.sprite-name{font-size:10px;font-weight:800;}
+
+/* Sprite coordinates display */
+.sprite-coords{font-size:9px;color:var(--muted);font-family:'Space Mono',monospace;}
+
+/* Button to add new sprite */
+.add-sprite-button{background:var(--panel2);border:1px dashed var(--border);border-radius:6px;padding:4px 7px;font-size:10px;font-weight:800;color:var(--muted);cursor:pointer;transition:all .1s;display:flex;align-items:center;gap:3px;}
+.add-sprite-button:hover{border-color:var(--accent);color:var(--accent);}
+
+/* Button to delete sprite */
+.sprite-delete-button{background:none;border:none;color:var(--muted);font-size:10px;cursor:pointer;padding:1px 3px;border-radius:3px;line-height:1;transition:all .1s;flex-shrink:0;}
+.sprite-delete-button:hover{background:rgba(255,60,60,.2);color:#ff7070;}
+
+
+
+/* Variables list container */
+.variables-list{display:flex;flex-direction:column;gap:3px;max-height:60px;overflow-y:auto;}
+
+/* Individual variable row */
+.variables-row{display:flex;align-items:center;gap:5px;font-family:'Space Mono',monospace;font-size:9px;}
+.variables-name{color:var(--variables);font-weight:700;min-width:48px;overflow:hidden;text-overflow:ellipsis;}
+.variables-val{color:var(--text);min-width:24px;}
+.variables-bar{flex:1;height:3px;background:var(--border);border-radius:2px;overflow:hidden;}
+.variables-bar-fill{height:100%;background:var(--variables);border-radius:2px;transition:width .15s;}
+
+/* Button to add new variable */
+.add-variables-button{background:none;border:none;color:var(--muted);font-size:9px;cursor:pointer;font-family:'Space Mono',monospace;padding:0;text-decoration:underline;}
+.add-variables-button:hover{color:var(--variables);}
+
+/* Background/backdrop section */
+.background-section{flex-shrink:0;padding:5px 9px;border-bottom:1px solid var(--border);}
+.background-list{display:flex;gap:4px;flex-wrap:wrap;}
+.background-chip{width:28px;height:18px;border-radius:3px;border:2px solid transparent;cursor:pointer;transition:border-color .1s;flex-shrink:0;}
+.background-chip.active{border-color:white;}
+.background-chip:hover{border-color:var(--muted);}
+
+/* Sprite position control section */
+.sprite-pos-section{flex-shrink:0;padding:5px 9px;border-bottom:1px solid var(--border);}
+.sprite-pos-row{display:flex;align-items:center;gap:5px;margin-top:3px;}
+.sprite-pos-label{font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:var(--muted);width:12px;}
+.sprite-pos-input{background:var(--panel2);border:1px solid var(--border);border-radius:4px;color:var(--text);font-family:'Space Mono',monospace;font-size:10px;font-weight:700;padding:2px 5px;width:52px;outline:none;text-align:center;}
+.sprite-pos-input:focus{border-color:var(--accent);}
+.sprite-pos-set-button{background:var(--accent);border:none;border-radius:4px;color:white;font-size:9px;font-weight:800;font-family:'Space Mono',monospace;padding:3px 7px;cursor:pointer;transition:filter .1s;}
+.sprite-pos-set-button:hover{filter:brightness(1.15);}
+
+/* Code panel. Shows the generated code */
+.code-panel{position:absolute;bottom:0;left:0;right:0;height:148px;background:var(--panel);display:flex;flex-direction:column;overflow:hidden;border-top:1px solid var(--border);z-index:10;}
+
+/* Code panel resize handle */
+.code-resize-handle{height:7px;background:var(--border);cursor:ns-resize;flex-shrink:0;position:relative;transition:background .1s;}
+.code-resize-handle:hover,.code-resize-handle.dragging{background:var(--accent);}
+.code-resize-handle::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:2px;background:rgba(255,255,255,.4);border-radius:1px;}
+
+/* Code panel inner container */
+.code-panel-inner{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0;}
+
+/* Code panel header with language tabs */
+.code-panel-header{padding:4px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-shrink:0;gap:6px;}
+.code-panel-title{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-family:'Space Mono',monospace;white-space:nowrap;}
+.code-lang-tabs{display:flex;gap:2px;}
+.lang-tab{background:none;border:1px solid var(--border);border-radius:3px;color:var(--muted);font-size:9px;font-family:'Space Mono',monospace;padding:1px 5px;cursor:pointer;transition:all .1s;font-weight:700;}
+.lang-tab.active{background:var(--accent);border-color:var(--accent);color:white;}
+
+/* Code display area */
+#scriptCode{flex:1;font-family:'Space Mono',monospace;font-size:10px;color:#7effb2;background:#080814;padding:7px 11px;overflow-y:auto;white-space:pre;line-height:1.6;min-height:0;tab-size:2;}
+#scriptCode::-webkit-scrollbar{width:3px;}
+#scriptCode::-webkit-scrollbar-thumb{background:var(--border);}
+
+/* Status bar at bottom */
+.statusbar{height:25px;background:var(--panel);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 13px;gap:14px;font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);flex-shrink:0;}
+.statusbar .dot{width:5px;height:5px;border-radius:50%;background:var(--operators);display:inline-block;margin-right:4px;}
+
+/* Error icon on stack blocks */
+.stack-error-icon{
+    position:absolute;width:20px;height:20px;border-radius:50%;
+    background:#ff4444;color:white;font-size:11px;font-weight:900;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;z-index:600;user-select:none;
+    box-shadow:0 2px 8px rgba(255,40,40,.5);
+    transition:transform .1s,filter .1s;
+}
+.stack-error-icon:hover{transform:scale(1.15);filter:brightness(1.2);}
+
+/* Error popup tooltip */
+.stack-error-popup{
+    position:fixed;z-index:50000;
+    background:#1a0808;border:1px solid #ff4444;
+    border-radius:8px;padding:10px 13px;
+    width:260px;box-shadow:0 8px 28px rgba(0,0,0,.7);
+    display:none;pointer-events:none;
+}
+.stack-error-popup.pinned{border-color:#ff6666;}
+.separate-error-title{
+    font-family:'Space Mono',monospace;font-size:10px;
+    font-weight:700;color:#ff7070;line-height:1.5;margin-bottom:6px;
+}
+.separate-error-suggestion{
+    font-family:'Space Mono',monospace;font-size:9px;
+    color:#ffaa44;line-height:1.5;
+}
+
+/* Copy scripts button for multiple sprites */
+.copy-scripts-button{
+    background:var(--panel2);border:1px dashed var(--border);
+    border-radius:5px;padding:3px 7px;font-size:9px;font-weight:800;
+    color:var(--muted);cursor:pointer;font-family:'Space Mono',monospace;
+    transition:all .1s;white-space:nowrap;
+}
+.copy-scripts-button:hover{border-color:var(--accent);color:var(--accent);}

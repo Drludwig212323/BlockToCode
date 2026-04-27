@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlocktoCode Block Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Block<span>toCode</span></div>
+  <div class="subtitle">Block Editor</div>
+  <div class="homespace"></div>
+  <div class="running-indicator" id="runningIndicator"><div class="pulse"></div> RUNNING</div>
+</header>
+
+<div class="main">
+
+  <!-- This is the palette where all blocks are contained -->
+  <div class="palette-wrap" id="paletteWrap">
+    <div class="palette-resize-handle" id="paletteResizeHandle"></div>
+
+    <!-- This is the tab bar, this is where all the pallate blocks are neatly stored-->
+    <div class="category-tabs" id="categoryTabs">
+      <button class="category-tab active" data-cat="events"    style="--tab-color:var(--events)">Events</button>
+      <button class="category-tab" data-cat="motion"    style="--tab-color:var(--motion)">Motion</button>
+      <button class="category-tab" data-cat="looks"     style="--tab-color:var(--looks)">Looks</button>
+      <button class="category-tab" data-cat="sensing"   style="--tab-color:var(--sensing)">Sensing</button>
+      <button class="category-tab" data-cat="control"   style="--tab-color:var(--control)">Control</button>
+      <button class="category-tab" data-cat="variables" style="--tab-color:var(--vars)">Variables</button>
+      <button class="category-tab" data-cat="operators" style="--tab-color:var(--operators)">Operations</button>
+    </div>
+
+    <!-- This is the block list where only the active category section is shown -->
+    <div class="palette" id="palette">
+
+      <!-- these are the events blocks -->
+      <div class="category-section active" data-section="events">
+        <div class="category-section-title">Events</div>
+        <div class="block events hat" data-type="when_flag_clicked" data-category="events"><span class="icon"></span> When ▶ is clicked</div>
+        <div class="block events hat" data-type="when_key_pressed"  data-category="events"><span class="icon"></span> When <select><option>space</option><option>up</option><option>down</option><option>left</option><option>right</option><option>a</option><option>s</option><option>d</option><option>w</option></select> pressed</div>
+      </div>
+
+      <!-- These are the motion blocks -->
+      <div class="category-section" data-section="motion">
+        <div class="category-section-title">Motion</div>
+        <div class="block motion" data-type="move_steps" data-category="motion"><span class="icon"></span> Move <input type="number" value="10"> steps</div>
+        <div class="block motion" data-type="turn_right"  data-category="motion"><span class="icon">+</span> Turn right <input type="number" value="15"> deg</div>
+        <div class="block motion" data-type="turn_left"   data-category="motion"><span class="icon">-</span> Turn left <input type="number" value="15"> deg</div>
+        <div class="block motion" data-type="goto_xy"     data-category="motion"><span class="icon"></span> Go to x:<input type="number" value="0"> y:<input type="number" value="0"></div>
+        <div class="block motion" data-type="glide_to"    data-category="motion"><span class="icon"></span> Glide <input type="number" value="1">s to x:<input type="number" value="0"> y:<input type="number" value="0"></div>
+        <div class="block motion" data-type="bounce"      data-category="motion"><span class="icon"></span> If on edge, bounce</div>
+        <div class="block motion" data-type="set_x"       data-category="motion"><span class="icon"></span> Set x to <input type="number" value="0"></div>
+        <div class="block motion" data-type="set_y"       data-category="motion"><span class="icon"></span> Set y to <input type="number" value="0"></div>
+      </div>
+
+      <!-- These are the looks blocks -->
+      <div class="category-section" data-section="looks">
+        <div class="category-section-title">Looks</div>
+        <div class="block looks" data-type="say"             data-category="looks"><span class="icon"></span> Say <input type="text" value="Hello!"></div>
+        <div class="block looks" data-type="say_for"         data-category="looks"><span class="icon"></span> Say <input type="text" value="Hi!"> for <input type="number" value="2">s</div>
+        <div class="block looks" data-type="switch_backdrop" data-category="looks"><span class="icon"></span> Backdrop: <select><option>Space</option><option>Ocean</option><option>Forest</option><option>City</option><option>Sunset</option></select></div>
+        <div class="block looks" data-type="set_size"        data-category="looks"><span class="icon"></span> Set size <input type="number" value="100">%</div>
+        <div class="block looks" data-type="change_color"    data-category="looks"><span class="icon"></span> Color += <input type="number" value="25"></div>
+        <div class="block looks" data-type="show"            data-category="looks"><span class="icon"></span> Show</div>
+        <div class="block looks" data-type="hide"            data-category="looks"><span class="icon"></span> Hide</div>
+      </div>
+
+      <!-- There are the sensing blocks -->
+      <div class="category-section" data-section="sensing">
+        <div class="category-section-title">Sensing</div>
+        <div class="block sensing" data-type="if_touching"     data-category="sensing"><span class="icon"></span> If touching edge</div>
+        <div class="block sensing" data-type="if_not_touching" data-category="sensing"><span class="icon"></span> If not touching edge</div>
+      </div>
+
+      <!-- These are the control blocks -->
+      <div class="category-section" data-section="control">
+        <div class="category-section-title">Control</div>
+        <div class="block control"     data-type="wait"       data-category="control"><span class="icon"></span> Wait <input type="number" value="1">s</div>
+        <div class="block control"     data-type="repeat"     data-category="control"><span class="icon"></span> Repeat <input type="number" value="10"></div>
+        <div class="block control"     data-type="forever"    data-category="control"><span class="icon"></span> Forever</div>
+        <div class="block control"     data-type="if_var_gt"  data-category="control"><span class="icon"></span> If <input type="text" value="score"> &gt; <input type="number" value="0"> then</div>
+        <div class="block control"     data-type="if_var_lt"  data-category="control"><span class="icon"></span> If <input type="text" value="score"> &lt; <input type="number" value="0"> then</div>
+        <div class="block control"     data-type="if_var_eq"  data-category="control"><span class="icon"></span> If <input type="text" value="score"> = <input type="number" value="0"> then</div>
+        <div class="block control"     data-type="else_block" data-category="control"><span class="icon"></span> Else</div>
+        <div class="block control cap" data-type="stop"       data-category="control"><span class="icon"></span> Stop all</div>
+      </div>
+
+      <!-- These are the variable blocks -->
+      <div class="category-section" data-section="variables">
+        <div class="category-section-title">Variables</div>
+        <div class="block variables" data-type="set_var"    data-category="variables"><span class="icon"></span> Set <input type="text" value="score"> = <input type="number" value="0"></div>
+        <div class="block variables" data-type="change_var" data-category="variables"><span class="icon"></span> <input type="text" value="score"> += <input type="number" value="1"></div>
+      </div>
+
+      <!-- These are the operator blocks -->
+      <div class="category-section" data-section="operators">
+        <div class="category-section-title">Operators</div>
+        <div class="block operators" data-type="add"    data-category="operators"><input type="number" value="0"> + <input type="number" value="0"></div>
+        <div class="block operators" data-type="random" data-category="operators"><span class="icon"></span> Rand <input type="number" value="1"> to <input type="number" value="10"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- This is the main workspace where blocks are placed and run -->
+  <div class="workspace" id="workspace">
+    <div class="workspace-canvas" id="workspaceCanvas"></div>
+    <div class="snap-line" id="snapLine"></div>
+  </div>
+
+  <!-- This is the stage panel, which is the sprite is located
+   as well as where the run and stop buttons are. -->
+  <div class="stage-panel" id="stagePanel">
+    <div class="stage-toolbar">
+      <button class="run-button" id="runButton">▶</button>
+      <button class="stop-button" id="stopButton">■</button>
+      <div class="homespace"></div>
+      <div class="running-indicator" id="runningIndicatorStage"><div class="pulse"></div></div>
+    </div>
+    <canvas id="stage"></canvas>
+
+    <!-- This the panel specifically for the sprite -->
+    <div class="sprite-section">
+      <div class="section-title">Sprites <button class="add-sprite-button" id="addSpriteButton">+ Add</button></div>
+      <div class="sprite-list" id="spriteList"></div>
+    </div>
+
+    <!-- This the backdrop section for the different backdrops -->
+    <div class="background-section">
+      <div class="section-title">Backdrop: <span id="backgroundName" style="color:var(--text);font-weight:700;font-family:'Nunito',sans-serif;">Space</span></div>
+      <div class="background-list" id="backgroundList"></div>
+    </div>
+
+    <!-- This is the sprite position, its shares a place near the stage
+     you can use it to alter the position of the sprite -->
+    <div class="sprite-pos-section">
+      <div class="section-title">Position</div>
+      <div class="sprite-pos-row">
+        <span class="sprite-pos-label">x</span>
+        <input class="sprite-pos-input" id="spritePosX" type="number" value="0" min="-150" max="150">
+        <span class="sprite-pos-label">y</span>
+        <input class="sprite-pos-input" id="spritePosY" type="number" value="0" min="-110" max="110">
+        <button class="sprite-pos-set-button" id="spritePosButton">Set</button>
+      </div>
+    </div>
+    
+    <!-- The code panel, which shows the blocks as code -->
+    <div class="code-panel" id="codePanel">
+      <div class="code-resize-handle" id="codeResizeHandle"></div>
+      <div class="code-panel-inner">
+        <div class="code-panel-header">
+          <span class="code-panel-title">Code</span>
+          <div class="code-lang-tabs">
+            <button class="lang-tab active" data-lang="pseudo">Pseudocode</button>
+            <button class="lang-tab" data-lang="js">JavaScript</button>
+            <button class="lang-tab" data-lang="py">Python</button>
+          </div>
+        </div>
+        <div id="scriptCode">Place a code block for it to appear here</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- This for the delete zone and context menu
+ The context menu refers to functions you can do when you right click a block or stack -->
+<div class="delete-zone" id="deleteZone">Drop to delete</div>
+<div class="context-menu" id="contextMenu">
+  <div class="context-item" id="contextDuplicate">Duplicate here</div>
+  <div class="context-item" id="contextSplitHere">Split here</div>
+  <div class="context-separator"></div>
+  <div class="context-item danger" id="contextDeleteBlock">Delete block</div>
+  <div class="context-item danger" id="contextDeleteStack">Delete stack</div>
+</div>
+
+<!-- when you hover over the block the code tooltip shows up -->
+<div class="code-tooltip" id="codeTooltip">
+  <div class="tooltip-label">Generated Code</div>
+  <div class="tooltip-code" id="tooltipCode"></div>
+</div>
+
+<!-- Shows the amount of blocks and status that are present in the workspace
+ Each sprite has its own unquie one -->
+<div class="statusbar">
+  <span id="blockCount">Blocks: 0</span>
+  <span id="stackCount">Stacks: 0</span>
+  <span style="margin-left:auto" id="statusMsg">Press to run</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
